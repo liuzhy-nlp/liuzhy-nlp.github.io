@@ -1,0 +1,68 @@
+{% assign p = include.pub %}
+{% assign uid = include.prefix | append: "-" | append: include.item_id %}
+{% assign formatted_authors = p.authors | escape | replace: "Liu, Z.", '<strong class="author-self">Liu, Z.</strong>' %}
+
+<li class="pub-item"
+    id="{{ uid }}"
+    data-title="{{ p.title | escape }}"
+    data-authors="{{ p.authors | escape }}"
+    data-venue="{{ p.venue | escape }}"
+    data-venue-short="{{ p.venue_short | escape }}"
+    data-year="{{ p.year }}"
+    data-type="{{ p.type | default: 'conference' }}"
+    {% if p.bibtex %}data-bibtex="{{ p.bibtex | escape }}"{% endif %}>
+  <div class="pub-badge-col">
+    <span class="venue-badge" title="{{ p.venue | escape }}">{{ p.venue_short }}</span>
+  </div>
+
+  <div class="pub-body">
+    <div class="pub-title">{{ p.title }}</div>
+    <div class="pub-authors">{{ formatted_authors }}</div>
+    <div class="pub-venue">
+      {% if p.type == "conference" %}In {% endif %}<em>{{ p.venue }}</em>, {{ p.year }}.{% if p.note %} <span class="pub-note">({{ p.note }})</span>{% endif %}
+    </div>
+
+    <div class="pub-actions">
+      <button type="button" id="btn-cite-{{ uid }}" class="pub-action-btn js-copy-citation" aria-label="Copy citation for {{ p.title | escape }}">
+        <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span class="action-label">Copy Citation</span>
+      </button>
+
+      <button type="button" id="btn-bibcopy-{{ uid }}" class="pub-action-btn js-copy-bibtex" aria-label="Copy BibTeX for {{ p.title | escape }}">
+        <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="16 18 22 12 16 6"/>
+          <polyline points="8 6 2 12 8 18"/>
+        </svg>
+        <span class="action-label">Copy BibTeX</span>
+      </button>
+
+      <button type="button" id="btn-bibtoggle-{{ uid }}" class="pub-action-btn pub-action-btn--ghost js-toggle-bibtex" aria-expanded="false" aria-controls="bibtex-drawer-{{ uid }}">
+        <span class="action-label">BibTeX</span>
+        <svg class="action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+
+      {% if p.pdf and p.pdf != "" %}
+      <a class="pub-action-link" href="{{ p.pdf }}" target="_blank" rel="noopener noreferrer">
+        {% if p.type == "preprint" %}arXiv{% else %}PDF{% endif %} &#8599;
+      </a>
+      {% endif %}
+
+      {% if p.code and p.code != "" %}
+      <a class="pub-action-link" href="{{ p.code }}" target="_blank" rel="noopener noreferrer">Code &#8599;</a>
+      {% endif %}
+    </div>
+
+    <div id="bibtex-drawer-{{ uid }}" class="bibtex-drawer" hidden>
+      <div class="bibtex-drawer-head">
+        <span class="bibtex-drawer-label">BibTeX</span>
+        <button type="button" class="bibtex-drawer-copy js-copy-bibtex">Copy</button>
+      </div>
+      <pre class="bibtex-code"><code class="js-bibtex-content"></code></pre>
+    </div>
+  </div>
+</li>

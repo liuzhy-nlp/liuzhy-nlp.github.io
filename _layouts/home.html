@@ -1,0 +1,121 @@
+---
+layout: default
+---
+{% assign profile = site.data.profile %}
+{% assign pub_data = site.data.publications %}
+
+<!-- About Me -->
+<section id="about" class="content-section section-about" aria-labelledby="heading-about">
+  <div class="section-header">
+    <h2 id="heading-about" class="section-title">About Me</h2>
+  </div>
+  <div class="prose">
+    {{ content }}
+  </div>
+</section>
+
+<!-- Research Interests -->
+<section id="research" class="content-section" aria-labelledby="heading-research">
+  <div class="section-header">
+    <h2 id="heading-research" class="section-title">Research Interests</h2>
+  </div>
+  <ul class="interest-list">
+    {% for interest in profile.research_interests %}
+    <li class="interest-item">{{ interest }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<!-- Education -->
+<section id="education" class="content-section" aria-labelledby="heading-education">
+  <div class="section-header">
+    <h2 id="heading-education" class="section-title">Education</h2>
+  </div>
+  <ol class="education-timeline">
+    {% for edu in profile.education %}
+    <li class="education-item">
+      <div class="education-period">{{ edu.period }}</div>
+      <div class="education-detail">
+        <div class="education-degree">{{ edu.degree }}</div>
+        <div class="education-institution">
+          {{ edu.institution }}{% if edu.department %}, {% if edu.department_url %}<a href="{{ edu.department_url }}" target="_blank" rel="noopener noreferrer">{{ edu.department }}</a>{% else %}{{ edu.department }}{% endif %}{% endif %}
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<!-- Publications -->
+<section id="publications" class="content-section" aria-labelledby="heading-publications">
+  <div class="section-header section-header--publications">
+    <div>
+      <h2 id="heading-publications" class="section-title">Publications</h2>
+      <p class="section-meta-note">
+        <span><sup>*</sup> Corresponding author</span>
+        <span class="meta-sep" aria-hidden="true">&middot;</span>
+        <span><sup>&dagger;</sup> Equal contribution</span>
+      </p>
+    </div>
+    <button type="button" id="btn-toggle-all-years" class="pub-years-toggle" aria-expanded="false">
+      <span class="pub-years-toggle-label">Expand all</span>
+    </button>
+  </div>
+
+  {% assign pubs_by_year = pub_data.publications | group_by: "year" %}
+  {% assign pub_index = 0 %}
+  {% for year_group in pubs_by_year %}
+  <details class="year-group" id="year-{{ year_group.name }}"{% if forloop.index <= 3 %} open data-default-open="true"{% endif %}>
+    <summary class="year-header">
+      <h3 class="year-heading">{{ year_group.name }}</h3>
+      <span class="year-rule" aria-hidden="true"></span>
+      <span class="year-chevron" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </span>
+    </summary>
+    <ol class="publication-list">
+      {% for pub in year_group.items %}
+        {% assign pub_index = pub_index | plus: 1 %}
+        {% include publication-item.html pub=pub item_id=pub_index prefix="pub" %}
+      {% endfor %}
+    </ol>
+  </details>
+  {% endfor %}
+</section>
+
+<!-- Academic Services -->
+<section id="services" class="content-section" aria-labelledby="heading-services">
+  <div class="section-header">
+    <h2 id="heading-services" class="section-title">Academic Services</h2>
+  </div>
+  <div class="service-groups">
+    {% if profile.academic_services.area_chair and profile.academic_services.area_chair.size > 0 %}
+    <div class="service-group">
+      <h3 class="service-group-title">Area Chair</h3>
+      <ul class="service-tag-list">
+        {% for item in profile.academic_services.area_chair %}
+        <li class="service-tag">{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    <div class="service-group">
+      <h3 class="service-group-title">Conference Reviewer</h3>
+      <ul class="service-tag-list">
+        {% for item in profile.academic_services.conference_reviewer %}
+        <li class="service-tag">{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="service-group">
+      <h3 class="service-group-title">Journal Reviewer</h3>
+      <ul class="service-tag-list">
+        {% for item in profile.academic_services.journal_reviewer %}
+        <li class="service-tag">{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

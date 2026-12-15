@@ -1,0 +1,233 @@
+# ==============================================================================
+# Publications Data
+#
+# How to add a new paper:
+#   Copy one entry below and place it at the top of `publications`.
+#   Papers are automatically grouped by `year`, styled with venue badges, and
+#   given one-click Citation & BibTeX copy buttons.
+#
+# Fields:
+#   year:        4-digit publication year (e.g. 2026)
+#   title:       Paper title
+#   authors:     Author list (use "Liu, Z." — automatically highlighted in bold;
+#                use "*" for corresponding author and "†" for equal contribution)
+#   venue:       Full conference or journal name
+#   venue_short: Short badge label (e.g. ACL, EMNLP, AAAI, ACM MM, KBS)
+#   type:        "conference" | "journal" | "preprint"
+#   note:        Optional extra note (e.g. "†Equal contribution")
+#   pdf:         Optional paper URL / PDF link
+#   code:        Optional code repository URL
+# ==============================================================================
+
+publications:
+  - year: 2026
+    title: "A Unified Framework for Large-Foundation-Model-Based Multi-Phrasing Synthetic VQA Data Generation and Downstream VQA Training"
+    authors: "Liu, Z.*, Qin, J., Zhou, W., Jiang, Q., Huang, Q., & Wang, J."
+    venue: "Information Processing & Management"
+    venue_short: "IPM"
+    type: "journal"
+
+  - year: 2026
+    title: "Entity-Faithful Repair of Synthetic Supervision for Zero-Shot Image Captioning"
+    authors: "Liu, Z.*, Zhou, W., Qin, J., & Jiang, Q."
+    venue: "ACM International Conference on Multimedia (ACM MM)"
+    venue_short: "ACM MM"
+    type: "conference"
+
+  - year: 2026
+    title: "ExCap: Entity-Aware Zero-Shot Image Captioning via Faithful Synthetic Image-Text Alignment"
+    authors: "Jiang, Q., Liu, Z.*, Zhou, W., Qin, J., Huang, Q., & Wang, J."
+    venue: "Knowledge-Based Systems"
+    venue_short: "KBS"
+    type: "journal"
+
+  - year: 2026
+    title: "CMIG: Conceptual Metaphor Theory-Inspired Framework for Metaphorical Image Generation"
+    authors: "Huang, Q., Yang, C., Yao, J., Liu, Z.*, Cai, Y., & Zhang, X."
+    venue: "Annual Meeting of the Association for Computational Linguistics (ACL)"
+    venue_short: "ACL"
+    type: "conference"
+
+  - year: 2025
+    title: "Task-Specific Information Decomposition for End-to-End Dense Video Captioning"
+    authors: "Liu, Z.*, Zhang, X., & Liu, J."
+    venue: "Annual Meeting of the Association for Computational Linguistics (ACL)"
+    venue_short: "ACL"
+    type: "conference"
+
+  - year: 2025
+    title: "Bridging Semantic and Modality Gaps in Zero-Shot Captioning via Retrieval from Synthetic Data"
+    authors: "Liu, Z.*, & Zhou, W."
+    venue: "Conference on Empirical Methods in Natural Language Processing (EMNLP)"
+    venue_short: "EMNLP"
+    type: "conference"
+
+  - year: 2025
+    title: "Synthesize Then Align: Modality Alignment Augmentation for Zero-shot Image Captioning with Synthetic Data"
+    authors: "Liu, Z.*, Liu, J., Ling, X., Huang, Q., & Wang, J."
+    venue: "Knowledge-Based Systems"
+    venue_short: "KBS"
+    type: "journal"
+
+  - year: 2025
+    title: "Knowledge-Enhanced Chinese Multimodal Hate Speech Detection"
+    authors: "Huang, Q., Li, P., Wang, W., Zhang, X., Chen, S., Cheng, H., & Liu, Z."
+    venue: "Expert Systems with Applications"
+    venue_short: "ESWA"
+    type: "journal"
+
+  - year: 2025
+    title: "A Knowledge Noise Mitigation Framework for Knowledge-based Visual Question Answering"
+    authors: "Liu, Z.*, Liu, S., Liu, J., & Zhang, X."
+    venue: "IEEE International Conference on Multimedia & Expo (ICME)"
+    venue_short: "ICME"
+    type: "conference"
+
+  - year: 2025
+    title: "Target-oriented Multimodal Sentiment Classification with Counterfactual-enhanced Debiasing"
+    authors: "Liu, Z., Ma, F., & Ling, X."
+    venue: "IEEE International Conference on Multimedia & Expo (ICME)"
+    venue_short: "ICME"
+    type: "conference"
+
+  - year: 2025
+    title: "Deep Learning-Based Knowledge Injection for Metaphor Detection: A Comprehensive Review"
+    authors: "Yang, C., Liu, Z., Zhang, X., & Huang, Q."
+    venue: "CCF International Conference on Natural Language Processing and Chinese Computing (NLPCC)"
+    venue_short: "NLPCC"
+    type: "conference"
+
+  - year: 2024
+    title: "Improving Cross-modal Alignment with Synthetic Pairs for Text-only Image Captioning"
+    authors: "Liu, Z.*, Liu, J., & Ma, F."
+    venue: "AAAI Conference on Artificial Intelligence (AAAI)"
+    venue_short: "AAAI"
+    type: "conference"
+
+  - year: 2024
+    title: "Target-oriented Multimodal Sentiment Classification with Adaptive Modality Weighting"
+    authors: "Liu, Z.*, & Ma, F."
+    venue: "CCF International Conference on Natural Language Processing and Chinese Computing (NLPCC)"
+    venue_short: "NLPCC"
+    type: "conference"
+
+  - year: 2023
+    title: "RMLM: A Flexible Defense Framework for Proactively Mitigating Word-level Adversarial Attacks"
+    authors: "Wang, Z.†, Liu, Z.†, Zheng, X., Su, Q., & Wang, J."
+    venue: "Annual Meeting of the Association for Computational Linguistics (ACL)"
+    venue_short: "ACL"
+    type: "conference"
+    note: "†Equal contribution"
+
+  - year: 2023
+    title: "A Two-Stage Chinese Medical Video Retrieval Framework with LLM"
+    authors: "Lei, N., Cai, J., Qian, Y., Zheng, Z., Han, C., Liu, Z., & Huang, Q."
+    venue: "CCF International Conference on Natural Language Processing and Chinese Computing (NLPCC)"
+    venue_short: "NLPCC"
+    type: "conference"
+
+  - year: 2022
+    title: "UECA-Prompt: Universal Prompt for Emotion Cause Analysis"
+    authors: "Zheng, X., Liu, Z., Zhang, Z., Wang, Z., & Wang, J."
+    venue: "International Conference on Computational Linguistics (COLING)"
+    venue_short: "COLING"
+    type: "conference"
+
+  - year: 2022
+    title: "A Coarse-to-Fine Training Paradigm for Dialogue Summarization"
+    authors: "Liu, Z., Wang, Z., & Wang, J."
+    venue: "International Conference on Artificial Neural Networks (ICANN)"
+    venue_short: "ICANN"
+    type: "conference"
+
+  - year: 2022
+    title: "Multiple Userids Identification with Deep Learning"
+    authors: "Du, X., Chen, S., Liu, Z., & Wang, J."
+    venue: "Expert Systems with Applications"
+    venue_short: "ESWA"
+    type: "journal"
+
+  - year: 2021
+    title: "Topic-to-Essay Generation with Comprehensive Knowledge Enhancement"
+    authors: "Liu, Z., Wang, J., & Li, Z."
+    venue: "Joint European Conference on Machine Learning and Knowledge Discovery in Databases (ECML-PKDD)"
+    venue_short: "ECML-PKDD"
+    type: "conference"
+
+  - year: 2021
+    title: "Multi-agent Deep Reinforcement Learning with Spatio-Temporal Feature Fusion for Traffic Signal Control"
+    authors: "Du, X., Wang, J., Chen, S., & Liu, Z."
+    venue: "Joint European Conference on Machine Learning and Knowledge Discovery in Databases (ECML-PKDD)"
+    venue_short: "ECML-PKDD"
+    type: "conference"
+
+  - year: 2021
+    title: "A Cooperative Framework with Generative Adversarial Networks and Entropic Auto-Encoders for Text Generation"
+    authors: "Liu, Z., & Wang, J."
+    venue: "International Joint Conference on Neural Networks (IJCNN)"
+    venue_short: "IJCNN"
+    type: "conference"
+
+  - year: 2020
+    title: "CatGAN: Category-Aware Generative Adversarial Networks with Hierarchical Evolutionary Learning for Category Text Generation"
+    authors: "Liu, Z., Wang, J., & Liang, Z."
+    venue: "AAAI Conference on Artificial Intelligence (AAAI)"
+    venue_short: "AAAI"
+    type: "conference"
+
+  - year: 2020
+    title: "GSMNet: Global Semantic Memory Network for Aspect-Level Sentiment Classification"
+    authors: "Liu, Z., Wang, J., Du, X., Rao, Y., & Quan, X."
+    venue: "IEEE Intelligent Systems"
+    venue_short: "IEEE IS"
+    type: "journal"
+
+  - year: 2020
+    title: "Fusion-Extraction Network for Multimodal Sentiment Analysis"
+    authors: "Jiang, T., Wang, J., Liu, Z., & Ling, Y."
+    venue: "Advances in Knowledge Discovery and Data Mining: 24th Pacific-Asia Conference (PAKDD)"
+    venue_short: "PAKDD"
+    type: "conference"
+
+  - year: 2020
+    title: "Template-Enhanced Aspect Term Extraction with Bi-Contextual Convolutional Neural Networks"
+    authors: "Liu, C., Liu, Z., Wang, J., & Zhou, Y."
+    venue: "International Conference on Neural Computing for Advanced Applications"
+    venue_short: "NCAA"
+    type: "conference"
+
+  - year: 2020
+    title: "IMA System Health Assessment Method Based on Incremental Random Forest"
+    authors: "Li, Y., Song, D., Liu, Z., & Cao, Y."
+    venue: "Information Technology and Intelligent Transportation Systems"
+    venue_short: "ITITS"
+    type: "conference"
+
+  - year: 2020
+    title: "Utilizing BERT Intermediate Layers for Aspect Based Sentiment Analysis and Natural Language Inference"
+    authors: "Song, Y., Wang, J., Liang, Z., Liu, Z., & Jiang, T."
+    venue: "arXiv preprint arXiv:2002.04815"
+    venue_short: "arXiv"
+    type: "preprint"
+    pdf: "https://arxiv.org/abs/2002.04815"
+
+  - year: 2019
+    title: "Targeted sentiment classification with attentional encoder network"
+    authors: "Song, Y., Wang, J., Jiang, T., Liu, Z., & Rao, Y."
+    venue: "International Conference on Artificial Neural Networks (ICANN)"
+    venue_short: "ICANN"
+    type: "conference"
+
+  - year: 2018
+    title: "IMA Health State Evaluation Using Deep Feature Learning with Quantum Neural Network"
+    authors: "Gao, Z., Ma, C., Luo, Y., & Liu, Z."
+    venue: "Engineering Applications of Artificial Intelligence"
+    venue_short: "EAAI"
+    type: "journal"
+
+  - year: 2018
+    title: "A Model of Aircraft Support Concept Evaluation Based on DEA and PCA"
+    authors: "Lin, B., Song, D., & Liu, Z."
+    venue: "Journal of Systems Science and Information"
+    venue_short: "JSSI"
+    type: "journal"

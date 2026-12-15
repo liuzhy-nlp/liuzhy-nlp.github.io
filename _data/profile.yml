@@ -1,0 +1,71 @@
+# ==============================================================================
+# Personal Profile & Academic Information
+# Edit this file directly on GitHub to update your sidebar, education, or service.
+# ==============================================================================
+
+name: "Zhiyue Liu"
+position: "Associate Professor"
+affiliation: "Guangxi University"
+affiliation_url: "https://www.gxu.edu.cn/"
+location: "Nanning, China"
+
+# Optional portrait photo:
+# Upload an image (e.g. assets/img/avatar.jpg) and set the path below.
+# Leave blank to keep a clean text-only header.
+avatar: ""
+
+# Emails are stored split into user/domain so simple HTML scrapers cannot
+# harvest raw mailto links while visitors can still copy them in one click.
+emails:
+  - user: "liuzhy"
+    domain: "gxu.edu.cn"
+    primary: true
+  - user: "liuzhy93"
+    domain: "mail2.sysu.edu.cn"
+    primary: false
+
+links:
+  google_scholar: "https://scholar.google.com.hk/citations?user=Sp4xqzkAAAAJ&hl=en&oi=sra"
+  chinese_page: "https://prof.gxu.edu.cn/teacherDetails/8957b7cd-f46f-4f05-a6f9-ed907b652c97"
+  github: "https://github.com/liuzhy-nlp"
+
+research_interests:
+  - "Natural Language Processing"
+  - "Text Generation"
+  - "Multimodal Learning"
+
+education:
+  - period: "2018 – 2022"
+    degree: "Ph.D. in Computer Science"
+    institution: "Sun Yat-sen University"
+    department: "School of Computer Science and Engineering"
+    department_url: "http://cse.sysu.edu.cn/"
+  - period: "2015 – 2018"
+    degree: "M.Eng."
+    institution: "Northwestern Polytechnical University"
+    department: "School of Aeronautics"
+    department_url: "https://hangkong.nwpu.edu.cn/"
+  - period: "2011 – 2015"
+    degree: "B.Eng."
+    institution: "Northwestern Polytechnical University"
+    department: "School of Aeronautics"
+    department_url: "https://hangkong.nwpu.edu.cn/"
+
+academic_services:
+  area_chair:
+    - "ACL Rolling Review (ARR)"
+  conference_reviewer:
+    - "AAAI"
+    - "ACL"
+    - "CVPR"
+    - "ICCV"
+    - "ECCV"
+    - "ICLR"
+    - "NeurIPS"
+    - "ECML-PKDD"
+  journal_reviewer:
+    - "IEEE Transactions"
+    - "Information Processing & Management"
+    - "Pattern Recognition"
+    - "Knowledge-Based Systems"
+    - "Expert Systems with Applications"

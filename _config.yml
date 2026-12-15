@@ -1,8 +1,18 @@
 title: Zhiyue Liu
-description:
-google_analytics: 
-show_downloads: false
-theme: jekyll-theme-minimal
+description: >-
+  Personal academic homepage of Zhiyue Liu, Associate Professor at Guangxi
+  University. Research interests include Natural Language Processing, Text
+  Generation, and Multimodal Learning.
+url: "https://liuzhy-nlp.github.io"
+baseurl: ""
+lang: en
 
-gems:
-  - jekyll-mentions
+markdown: kramdown
+kramdown:
+  input: GFM
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
