@@ -137,7 +137,7 @@
       {{ content }}
 
       <footer class="site-footer">
-        <p>&copy; {{ "now" | date: "%Y" }} {{ profile.name }} &middot; {{ profile.affiliation }}</p>
+        <p>&copy; {{ site.time | date: "%Y" }} {{ profile.name }} &middot; {{ profile.affiliation }} &middot; Last updated: {{ site.time | date: "%b %Y" }}</p>
       </footer>
     </main>
   </div>

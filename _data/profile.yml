@@ -29,9 +29,14 @@ links:
   chinese_page: "https://prof.gxu.edu.cn/teacherDetails/8957b7cd-f46f-4f05-a6f9-ed907b652c97"
   github: "https://github.com/liuzhy-nlp"
 
+# Optional recruitment note shown under About Me (leave text blank to hide).
+prospective_students:
+  label: "Prospective Students"
+  text: "Self-motivated master's students are welcome to reach out via email with a CV and transcript. Please note that recruitment is currently limited to domestic students in China."
+
 research_interests:
+  - "Cross-Modal Language Generation"
   - "Natural Language Processing"
-  - "Text Generation"
   - "Multimodal Learning"
 
 education:

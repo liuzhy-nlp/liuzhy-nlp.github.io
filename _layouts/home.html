@@ -12,6 +12,11 @@ layout: default
   <div class="prose">
     {{ content }}
   </div>
+  {% if profile.prospective_students and profile.prospective_students.text and profile.prospective_students.text != "" %}
+  <p class="prospective-note">
+    {% if profile.prospective_students.label and profile.prospective_students.label != "" %}<strong class="prospective-note-label">{{ profile.prospective_students.label | escape }}:</strong> {% endif %}{{ profile.prospective_students.text | escape }}
+  </p>
+  {% endif %}
 </section>
 
 <!-- Research Interests -->
