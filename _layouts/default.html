@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% assign profile = site.data.profile %}
-  <title>{{ profile.name }} — {{ profile.position }}, {{ profile.affiliation }}</title>
+  <title>{{ profile.name }}</title>
   <meta name="description" content="{{ site.description | strip_newlines | escape }}">
   <meta name="author" content="{{ profile.name }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="{{ profile.name }} — {{ profile.position }}, {{ profile.affiliation }}">
+  <meta property="og:title" content="{{ profile.name }}">
   <meta property="og:description" content="{{ site.description | strip_newlines | escape }}">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
