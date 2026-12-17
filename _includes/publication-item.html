@@ -31,14 +31,6 @@
         <span class="action-label">Copy Citation</span>
       </button>
 
-      <button type="button" id="btn-bibcopy-{{ uid }}" class="pub-action-btn js-copy-bibtex" aria-label="Copy BibTeX for {{ p.title | escape }}">
-        <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="16 18 22 12 16 6"/>
-          <polyline points="8 6 2 12 8 18"/>
-        </svg>
-        <span class="action-label">Copy BibTeX</span>
-      </button>
-
       <button type="button" id="btn-bibtoggle-{{ uid }}" class="pub-action-btn pub-action-btn--ghost js-toggle-bibtex" aria-expanded="false" aria-controls="bibtex-drawer-{{ uid }}">
         <span class="action-label">BibTeX</span>
         <svg class="action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -48,7 +40,7 @@
 
       {% if p.pdf and p.pdf != "" %}
       <a class="pub-action-link" href="{{ p.pdf }}" target="_blank" rel="noopener noreferrer">
-        {% if p.type == "preprint" %}arXiv{% else %}PDF{% endif %} &#8599;
+        {% if p.type == "preprint" %}arXiv{% else %}Paper{% endif %} &#8599;
       </a>
       {% endif %}
 

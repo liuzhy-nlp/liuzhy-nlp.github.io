@@ -33,6 +33,7 @@ publications:
     venue: "ACM International Conference on Multimedia (ACM MM)"
     venue_short: "ACM MM"
     type: "conference"
+    pdf: "https://arxiv.org/abs/2608.00994"
 
   - year: 2026
     title: "ExCap: Entity-Aware Zero-Shot Image Captioning via Faithful Synthetic Image-Text Alignment"
@@ -47,6 +48,7 @@ publications:
     venue: "Annual Meeting of the Association for Computational Linguistics (ACL)"
     venue_short: "ACL"
     type: "conference"
+    pdf: "https://aclanthology.org/2026.findings-acl.1189/"
 
   - year: 2025
     title: "Task-Specific Information Decomposition for End-to-End Dense Video Captioning"
@@ -54,6 +56,8 @@ publications:
     venue: "Annual Meeting of the Association for Computational Linguistics (ACL)"
     venue_short: "ACL"
     type: "conference"
+    pdf: "https://aclanthology.org/2025.acl-long.807/"
+    code: "https://github.com/siplysagari/DDVC"
 
   - year: 2025
     title: "Bridging Semantic and Modality Gaps in Zero-Shot Captioning via Retrieval from Synthetic Data"
@@ -61,6 +65,7 @@ publications:
     venue: "Conference on Empirical Methods in Natural Language Processing (EMNLP)"
     venue_short: "EMNLP"
     type: "conference"
+    pdf: "https://aclanthology.org/2025.findings-emnlp.754/"
 
   - year: 2025
     title: "Synthesize Then Align: Modality Alignment Augmentation for Zero-shot Image Captioning with Synthetic Data"
@@ -82,6 +87,7 @@ publications:
     venue: "IEEE International Conference on Multimedia & Expo (ICME)"
     venue_short: "ICME"
     type: "conference"
+    pdf: "https://arxiv.org/abs/2509.09159"
 
   - year: 2025
     title: "Target-oriented Multimodal Sentiment Classification with Counterfactual-enhanced Debiasing"
@@ -89,6 +95,7 @@ publications:
     venue: "IEEE International Conference on Multimedia & Expo (ICME)"
     venue_short: "ICME"
     type: "conference"
+    pdf: "https://arxiv.org/abs/2509.09160"
 
   - year: 2025
     title: "Deep Learning-Based Knowledge Injection for Metaphor Detection: A Comprehensive Review"
@@ -96,6 +103,7 @@ publications:
     venue: "CCF International Conference on Natural Language Processing and Chinese Computing (NLPCC)"
     venue_short: "NLPCC"
     type: "conference"
+    pdf: "https://arxiv.org/abs/2308.04306"
 
   - year: 2024
     title: "Improving Cross-modal Alignment with Synthetic Pairs for Text-only Image Captioning"
@@ -103,6 +111,7 @@ publications:
     venue: "AAAI Conference on Artificial Intelligence (AAAI)"
     venue_short: "AAAI"
     type: "conference"
+    pdf: "https://ojs.aaai.org/index.php/AAAI/article/view/28178"
 
   - year: 2024
     title: "Target-oriented Multimodal Sentiment Classification with Adaptive Modality Weighting"
@@ -118,6 +127,8 @@ publications:
     venue_short: "ACL"
     type: "conference"
     note: "†Equal contribution"
+    pdf: "https://aclanthology.org/2023.acl-long.155/"
+    code: "https://github.com/Raibows/RMLM"
 
   - year: 2023
     title: "A Two-Stage Chinese Medical Video Retrieval Framework with LLM"
@@ -132,6 +143,8 @@ publications:
     venue: "International Conference on Computational Linguistics (COLING)"
     venue_short: "COLING"
     type: "conference"
+    pdf: "https://aclanthology.org/2022.coling-1.613/"
+    code: "https://github.com/jayusxp/UECA-Prompt"
 
   - year: 2022
     title: "A Coarse-to-Fine Training Paradigm for Dialogue Summarization"
@@ -153,6 +166,7 @@ publications:
     venue: "Joint European Conference on Machine Learning and Knowledge Discovery in Databases (ECML-PKDD)"
     venue_short: "ECML-PKDD"
     type: "conference"
+    pdf: "https://arxiv.org/abs/2106.15142"
 
   - year: 2021
     title: "Multi-agent Deep Reinforcement Learning with Spatio-Temporal Feature Fusion for Traffic Signal Control"
@@ -174,6 +188,8 @@ publications:
     venue: "AAAI Conference on Artificial Intelligence (AAAI)"
     venue_short: "AAAI"
     type: "conference"
+    pdf: "https://ojs.aaai.org/index.php/AAAI/article/view/6361"
+    code: "https://github.com/williamSYSU/TextGAN-PyTorch"
 
   - year: 2020
     title: "GSMNet: Global Semantic Memory Network for Aspect-Level Sentiment Classification"
@@ -217,6 +233,8 @@ publications:
     venue: "International Conference on Artificial Neural Networks (ICANN)"
     venue_short: "ICANN"
     type: "conference"
+    pdf: "https://arxiv.org/abs/1902.09314"
+    code: "https://github.com/songyouwei/ABSA-PyTorch"
 
   - year: 2018
     title: "IMA Health State Evaluation Using Deep Feature Learning with Quantum Neural Network"

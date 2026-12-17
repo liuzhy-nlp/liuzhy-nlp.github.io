@@ -408,7 +408,7 @@ button:focus-visible {
 
 .content-section {
   scroll-margin-top: 2rem;
-  margin-bottom: 3.35rem;
+  margin-bottom: 2.6rem;
 }
 
 .content-section:last-of-type {
@@ -499,22 +499,19 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.55rem;
+  gap: 0.48rem;
 }
 
 .interest-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.65rem;
   max-width: 100%;
-  padding: 0.48rem 0.95rem;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  font-size: 0.9rem;
+  padding: 0;
+  font-size: 0.96rem;
   font-weight: 500;
+  line-height: 1.5;
   color: var(--ink-primary);
-  box-shadow: 0 1px 2px rgba(22, 33, 44, 0.025);
 }
 
 .interest-item::before {
@@ -847,6 +844,11 @@ button:focus-visible {
 
 .pub-action-btn--ghost {
   background-color: transparent;
+}
+
+.pub-action-link {
+  color: var(--accent-blue);
+  border-color: var(--accent-blue-border);
 }
 
 .pub-action-btn:hover,
