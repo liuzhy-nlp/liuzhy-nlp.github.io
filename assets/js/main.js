@@ -241,14 +241,16 @@
   }
 
   /**
-   * Deterministic viewport-position scroll-spy for sticky sidebar navigation.
-   * Handles both short sections (Research Interests, Preprints) and tall
-   * sections (Publications), as well as programmatic jumps.
+   * Smooth section navigation with a GPU-composited sliding indicator,
+   * click-scroll locking (preventing mid-scroll active flicker), and
+   * interruptible eased scrolling.
    */
   function initScrollSpy() {
+    const navEl = document.querySelector(".section-nav");
     const navLinks = Array.from(document.querySelectorAll(".section-nav-link"));
-    if (!navLinks.length) return;
+    if (!navEl || !navLinks.length) return;
 
+    const indicator = navEl.querySelector(".nav-indicator");
     const sectionMap = new Map();
     const sections = [];
 
@@ -264,31 +266,130 @@
 
     if (!sections.length) return;
 
-    let activeId = null;
-    let rafId = null;
+    const reducedMotionQuery = window.matchMedia
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
 
-    function setActive(id) {
-      if (id === activeId) return;
-      activeId = id;
-      navLinks.forEach(function (link) {
-        link.classList.toggle("is-active", link === sectionMap.get(id));
-      });
+    let activeId = null;
+    let spyRafId = null;
+    let scrollAnimRafId = null;
+    let lockedTargetId = null;
+    let lockedScrollY = null;
+    let indicatorPositioned = false;
+
+    function moveIndicator(link, immediate) {
+      if (!indicator || !link) return;
+      if (window.getComputedStyle(indicator).display === "none") return;
+
+      const navRect = navEl.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      const top = Math.round(linkRect.top - navRect.top);
+      const height = Math.round(linkRect.height);
+      if (height <= 0) return;
+
+      if (immediate || !indicatorPositioned) {
+        indicator.classList.remove("is-ready");
+      }
+
+      indicator.style.transform = "translate3d(0, " + top + "px, 0)";
+      indicator.style.height = height + "px";
+      indicator.style.opacity = "1";
+
+      if (immediate || !indicatorPositioned) {
+        void indicator.offsetHeight;
+        indicator.classList.add("is-ready");
+        indicatorPositioned = true;
+      }
     }
 
-    function updateActiveSection() {
-      rafId = null;
+    if (indicator) {
+      navEl.classList.add("has-nav-indicator");
+    }
+
+    function setActive(id, immediateIndicator) {
+      const link = sectionMap.get(id);
+      if (!link) return;
+      const changed = id !== activeId;
+      activeId = id;
+      if (changed) {
+        navLinks.forEach(function (item) {
+          item.classList.toggle("is-active", item === link);
+        });
+      }
+      moveIndicator(link, Boolean(immediateIndicator));
+    }
+
+    function cancelScrollAnimation() {
+      if (scrollAnimRafId !== null) {
+        window.cancelAnimationFrame(scrollAnimRafId);
+        scrollAnimRafId = null;
+      }
+    }
+
+    function releaseLock() {
+      cancelScrollAnimation();
+      lockedTargetId = null;
+      lockedScrollY = null;
+    }
+
+    function smoothScrollTo(targetY, onComplete) {
+      cancelScrollAnimation();
+
+      const startY = window.scrollY || window.pageYOffset;
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const destY = Math.max(0, Math.min(Math.round(targetY), maxY));
+      const distance = destY - startY;
+
+      if (
+        Math.abs(distance) < 2 ||
+        (reducedMotionQuery && reducedMotionQuery.matches)
+      ) {
+        window.scrollTo(0, destY);
+        if (onComplete) onComplete(destY);
+        return;
+      }
+
+      const duration = Math.min(500, Math.max(240, 210 + Math.sqrt(Math.abs(distance)) * 6));
+      let startTime = null;
+
+      function step(now) {
+        if (startTime === null) startTime = now;
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        // Smooth cubic ease-out: immediate response on click, silky landing.
+        const eased = 1 - Math.pow(1 - t, 3);
+        window.scrollTo(0, startY + distance * eased);
+
+        if (t < 1) {
+          scrollAnimRafId = window.requestAnimationFrame(step);
+        } else {
+          scrollAnimRafId = null;
+          window.scrollTo(0, destY);
+          if (onComplete) onComplete(destY);
+        }
+      }
+
+      scrollAnimRafId = window.requestAnimationFrame(step);
+    }
+
+    function getStickyNavOffset() {
+      if (window.getComputedStyle(navEl).position === "sticky") {
+        return Math.round(navEl.getBoundingClientRect().height);
+      }
+      return 0;
+    }
+
+    function computeActiveFromViewport() {
       const scrollTop = window.scrollY || window.pageYOffset;
       const nearBottom =
         window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 24;
 
       if (nearBottom) {
-        setActive(sections[sections.length - 1].id);
-        return;
+        return sections[sections.length - 1].id;
       }
 
-      // Reference line ~96px from viewport top cleanly separates short sections
-      // after anchor navigation (scroll-margin-top is 32px) and tall sections.
-      const probeLine = 96;
+      const stickyOffset = getStickyNavOffset();
+      const probeLine = stickyOffset > 0 ? stickyOffset + 48 : 96;
       let current = sections[0].id;
       for (let i = 0; i < sections.length; i++) {
         const rect = sections[i].getBoundingClientRect();
@@ -298,28 +399,123 @@
           break;
         }
       }
-      setActive(current);
+      return current;
+    }
+
+    function updateActiveSection() {
+      spyRafId = null;
+
+      if (scrollAnimRafId !== null) return;
+
+      if (lockedTargetId !== null) {
+        const currentY = window.scrollY || window.pageYOffset;
+        if (lockedScrollY !== null && Math.abs(currentY - lockedScrollY) <= 8) {
+          return;
+        }
+        lockedTargetId = null;
+        lockedScrollY = null;
+      }
+
+      setActive(computeActiveFromViewport(), false);
     }
 
     function scheduleUpdate() {
-      if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(updateActiveSection);
+      if (spyRafId !== null) return;
+      spyRafId = window.requestAnimationFrame(updateActiveSection);
     }
 
+    function onManualScrollInput() {
+      if (scrollAnimRafId !== null || lockedTargetId !== null) {
+        releaseLock();
+      }
+    }
+
+    window.addEventListener("wheel", onManualScrollInput, { passive: true });
+    window.addEventListener("touchstart", onManualScrollInput, { passive: true });
+    window.addEventListener("keydown", function (event) {
+      if (
+        event.key === "ArrowDown" ||
+        event.key === "ArrowUp" ||
+        event.key === "PageDown" ||
+        event.key === "PageUp" ||
+        event.key === "Home" ||
+        event.key === "End" ||
+        (event.key === " " &&
+          event.target &&
+          !/^(INPUT|TEXTAREA|BUTTON|SELECT)$/.test(event.target.tagName))
+      ) {
+        onManualScrollInput();
+      }
+    });
+
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate, { passive: true });
-    window.addEventListener("hashchange", scheduleUpdate);
+    window.addEventListener("resize", function () {
+      if (activeId) {
+        moveIndicator(sectionMap.get(activeId), true);
+      }
+      scheduleUpdate();
+    }, { passive: true });
+
+    window.addEventListener("hashchange", function () {
+      releaseLock();
+      const id = window.location.hash ? window.location.hash.slice(1) : "";
+      if (id && sectionMap.has(id)) {
+        setActive(id, false);
+      } else {
+        scheduleUpdate();
+      }
+    });
 
     navLinks.forEach(function (link) {
-      link.addEventListener("click", function () {
-        const hash = link.getAttribute("href");
-        if (hash && hash.charAt(0) === "#") {
-          setActive(hash.slice(1));
+      link.addEventListener("click", function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
         }
+        const hash = link.getAttribute("href");
+        if (!hash || hash.charAt(0) !== "#") return;
+        const targetId = hash.slice(1);
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        event.preventDefault();
+
+        lockedTargetId = targetId;
+        lockedScrollY = null;
+        setActive(targetId, false);
+
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", hash);
+        }
+
+        let targetY = 0;
+        if (target !== sections[0]) {
+          const stickyOffset = getStickyNavOffset();
+          const scrollMargin = stickyOffset > 0
+            ? stickyOffset + 16
+            : (parseFloat(window.getComputedStyle(target).scrollMarginTop) || 32);
+          targetY = target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - scrollMargin;
+        }
+
+        smoothScrollTo(targetY, function (finalY) {
+          lockedScrollY = finalY;
+        });
       });
     });
 
-    updateActiveSection();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        if (activeId) {
+          moveIndicator(sectionMap.get(activeId), true);
+        }
+      });
+    }
+
+    const initialHashId = window.location.hash ? window.location.hash.slice(1) : "";
+    if (initialHashId && sectionMap.has(initialHashId)) {
+      setActive(initialHashId, true);
+    } else {
+      setActive(computeActiveFromViewport(), true);
+    }
   }
 
   /**
