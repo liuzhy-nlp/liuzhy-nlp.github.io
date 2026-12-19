@@ -70,7 +70,7 @@ layout: default
   {% assign pubs_by_year = pub_data.publications | group_by: "year" %}
   {% assign pub_index = 0 %}
   {% for year_group in pubs_by_year %}
-  <details class="year-group" id="year-{{ year_group.name }}"{% if forloop.index <= 3 %} open data-default-open="true"{% endif %}>
+  <details class="year-group" id="year-{{ year_group.name }}"{% if forloop.index <= 5 %} open data-default-open="true"{% endif %}>
     <summary class="year-header">
       <h3 class="year-heading">{{ year_group.name }}</h3>
       <span class="year-rule" aria-hidden="true"></span>

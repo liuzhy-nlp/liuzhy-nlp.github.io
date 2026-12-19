@@ -20,7 +20,7 @@
 # ==============================================================================
 
 publications:
-  - year: 2026
+  - year: 2027
     title: "A Unified Framework for Large-Foundation-Model-Based Multi-Phrasing Synthetic VQA Data Generation and Downstream VQA Training"
     authors: "Liu, Z.*, Qin, J., Zhou, W., Jiang, Q., Huang, Q., & Wang, J."
     venue: "Information Processing & Management"
