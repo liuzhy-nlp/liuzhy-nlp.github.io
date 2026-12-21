@@ -10,6 +10,7 @@
     data-venue-short="{{ p.venue_short | escape }}"
     data-year="{{ p.year }}"
     data-type="{{ p.type | default: 'conference' }}"
+    {% if p.pdf and p.pdf != "" %}data-url="{{ p.pdf | escape }}"{% endif %}
     {% if p.bibtex %}data-bibtex="{{ p.bibtex | escape }}"{% endif %}>
   <div class="pub-badge-col">
     <span class="venue-badge" title="{{ p.venue | escape }}">{{ p.venue_short }}</span>

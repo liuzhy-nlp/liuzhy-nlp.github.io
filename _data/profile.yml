@@ -28,6 +28,8 @@ links:
   google_scholar: "https://scholar.google.com.hk/citations?user=Sp4xqzkAAAAJ&hl=en&oi=sra"
   chinese_page: "https://prof.gxu.edu.cn/teacherDetails/8957b7cd-f46f-4f05-a6f9-ed907b652c97"
   github: "https://github.com/liuzhy-nlp"
+  # Verified ORCID (included in JSON-LD structured data for academic search engines)
+  orcid: "https://orcid.org/0000-0001-6432-7836"
 
 # Optional recruitment note shown under About Me (leave text blank to hide).
 prospective_students:
@@ -44,7 +46,7 @@ education:
     degree: "Ph.D. in Computer Science"
     institution: "Sun Yat-sen University"
     department: "School of Computer Science and Engineering"
-    department_url: "http://cse.sysu.edu.cn/"
+    department_url: "https://cse.sysu.edu.cn/"
   - period: "2015 – 2018"
     degree: "M.Eng."
     institution: "Northwestern Polytechnical University"

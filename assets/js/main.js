@@ -121,20 +121,25 @@
     const title = (pubEl.dataset.title || "").replace(/\.$/, "");
     const venue = (pubEl.dataset.venue || "").replace(/\.$/, "");
     const type = pubEl.dataset.type || "conference";
+    const url = (pubEl.dataset.url || "").trim();
 
     const key = makeBibtexKey(rawAuthors, year, title);
     const bibAuthors = formatBibtexAuthors(rawAuthors);
     const entryType = type === "conference" ? "inproceedings" : "article";
     const venueField = type === "conference" ? "booktitle" : "journal";
 
-    return [
+    const lines = [
       "@" + entryType + "{" + key + ",",
       "  author    = {" + bibAuthors + "},",
       "  title     = {{" + title + "}},",
       "  " + venueField.padEnd(9, " ") + " = {" + venue + "},",
-      "  year      = {" + year + "}",
-      "}"
-    ].join("\n");
+      "  year      = {" + year + "}" + (url ? "," : "")
+    ];
+    if (url) {
+      lines.push("  url       = {" + url + "}");
+    }
+    lines.push("}");
+    return lines.join("\n");
   }
 
   /**
@@ -313,7 +318,13 @@
       activeId = id;
       if (changed) {
         navLinks.forEach(function (item) {
-          item.classList.toggle("is-active", item === link);
+          const isCurrent = item === link;
+          item.classList.toggle("is-active", isCurrent);
+          if (isCurrent) {
+            item.setAttribute("aria-current", "location");
+          } else {
+            item.removeAttribute("aria-current");
+          }
         });
       }
       moveIndicator(link, Boolean(immediateIndicator));

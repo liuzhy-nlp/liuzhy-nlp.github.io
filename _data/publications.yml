@@ -68,7 +68,7 @@ publications:
     pdf: "https://aclanthology.org/2025.findings-emnlp.754/"
 
   - year: 2025
-    title: "Synthesize Then Align: Modality Alignment Augmentation for Zero-shot Image Captioning with Synthetic Data"
+    title: "Synthesize Then Align: Modality Alignment Augmentation for Zero-Shot Image Captioning with Synthetic Data"
     authors: "Liu, Z.*, Liu, J., Ling, X., Huang, Q., & Wang, J."
     venue: "Knowledge-Based Systems"
     venue_short: "KBS"
@@ -228,7 +228,7 @@ publications:
     pdf: "https://arxiv.org/abs/2002.04815"
 
   - year: 2019
-    title: "Targeted sentiment classification with attentional encoder network"
+    title: "Targeted Sentiment Classification with Attentional Encoder Network"
     authors: "Song, Y., Wang, J., Jiang, T., Liu, Z., & Rao, Y."
     venue: "International Conference on Artificial Neural Networks (ICANN)"
     venue_short: "ICANN"
